@@ -1,0 +1,13 @@
+name = "stack-the-sky-leaderboard"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# Create the namespace with:  npx wrangler kv namespace create SCORES
+# then paste the id it prints below.
+[[kv_namespaces]]
+binding = "SCORES"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+
+[vars]
+# Lock this to your game's URL once deployed, e.g. "https://doptster.github.io"
+ALLOWED_ORIGIN = "*"

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#78c6ff" />
+  <meta name="description" content="Tap to drop blocks with personalities and stack a tower up through the clouds before the wind knocks it down." />
+  <meta property="og:title" content="Stack the Sky" />
+  <meta property="og:description" content="A physics stacking game where every block has a personality. How high can you go?" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" />
+  <title>Stack the Sky</title>
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="hud" class="hidden">
+    <div class="hud-top">
+      <div class="hud-height"><span id="h-now">0.0</span><small>m</small></div>
+      <div class="hud-right">
+        <div class="lives" id="lives"></div>
+        <button id="mute" class="icon-btn" aria-label="Toggle sound">🔊</button>
+      </div>
+    </div>
+    <div class="hud-sub">
+      <span id="h-zone">The Backyard</span> · best <b id="h-best">0.0</b>m
+    </div>
+    <div class="next" id="next"><span>next</span><i id="next-chip"></i><b id="next-name"></b></div>
+    <div id="gust" class="gust hidden"></div>
+    <div id="toast" class="toast hidden"></div>
+    <div id="hint" class="hint">Tap anywhere to drop</div>
+  </div>
+
+  <div id="menu" class="screen">
+    <div class="panel">
+      <h1 class="logo">Stack <span>the</span> Sky</h1>
+      <p class="tag">Tap to drop. Build through the clouds. Don't trust the butter.</p>
+      <div class="weekly">
+        <div class="weekly-head">
+          <div><b>Weekly Sky</b> <span id="week-key"></span></div>
+          <div class="ends" id="week-ends"></div>
+        </div>
+        <p class="small">Same blocks, same wind, for everyone this week. Tallest tower wins.</p>
+        <button id="play-weekly" class="btn big">▶ Play Weekly Sky</button>
+        <button id="play-free" class="btn ghost">Free Play</button>
+      </div>
+      <label class="name">Your name <input id="name" maxlength="16" placeholder="Anonymous Stacker" autocomplete="off" /></label>
+      <div class="board">
+        <div class="board-head"><b>Tallest towers this week</b><span id="board-scope"></span></div>
+        <ol id="board"></ol>
+      </div>
+      <details class="cast">
+        <summary>Meet the blocks</summary>
+        <div id="cast"></div>
+      </details>
+    </div>
+  </div>
+
+  <div id="over" class="screen hidden">
+    <div class="panel over-panel">
+      <h2 id="over-title">TIMBERRR!</h2>
+      <img id="card" alt="Your tower" />
+      <p id="over-rank" class="rank"></p>
+      <div class="row">
+        <button id="share" class="btn big">📸 Share</button>
+        <button id="save" class="btn ghost">Save image</button>
+      </div>
+      <div class="row">
+        <button id="again" class="btn">↻ Play again</button>
+        <button id="to-menu" class="btn ghost">Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
